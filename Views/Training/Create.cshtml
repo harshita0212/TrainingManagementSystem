@@ -1,0 +1,26 @@
+﻿@model Training
+<h2>Create Training</h2>
+<form method="post">
+	<div>
+		<label>Title</label>
+		<input asp-for="Title" />
+		<span asp-validation-for="Title"></span>
+	</div>
+	<div>
+		<label>Description</label>
+<textarea asp-for="Description"></textarea>
+	</div>
+	<div>
+		<label>Date</label>
+		<input asp-for="Date" type="date" />
+		<span asp-validation-for="Date"></span>
+	</div>
+	<div>
+		<label>Location</label>
+		<input asp-for="Location" />
+	</div>
+	<button type="submit">Create</button>
+</form>
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

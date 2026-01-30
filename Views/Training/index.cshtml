@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<h2>Welcome to Training Management System</h2>
+<p>Select an option to get started:</p>
+
+<div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
+    <a class="btn btn-primary" asp-controller="User" asp-action="Register">Register</a>
+    <a class="btn btn-secondary" asp-controller="User" asp-action="Login">Login</a>
+    <a class="btn btn-success" asp-controller="Training" asp-action="Index">View Trainings</a>
+    <a class="btn btn-outline-success" asp-controller="Training" asp-action="Create">Add Training</a>
+</div>

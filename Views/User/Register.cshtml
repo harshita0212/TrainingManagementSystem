@@ -1,0 +1,53 @@
+﻿@model User
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<!-- Optional quick links: remove this block if you don't want it -->
+<div class="alert alert-info d-flex gap-2 align-items-center mb-3">
+    <span class="me-2">Quick links:</span>
+    <a asp-controller="User" asp-action="Login" class="btn btn-outline-secondary btn-sm">Login</a>
+    <a asp-controller="Training" asp-action="Index" class="btn btn-outline-secondary btn-sm">View Trainings</a>
+    <a asp-controller="Training" asp-action="Create" class="btn btn-outline-secondary btn-sm">Add Training</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm">Home</a>
+</div>
+
+<h2 class="mb-3">Register</h2>
+
+<!-- Validation summary (model-level errors) -->
+<div class="mb-3">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+</div>
+
+<form asp-action="Register" method="post" class="needs-validation" novalidate>
+    @Html.AntiForgeryToken()
+
+    <!-- Name -->
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label">Password</label>
+        <input asp-for="Password" type="password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+    
